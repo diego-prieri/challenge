@@ -1,0 +1,27 @@
+@import "../../../styles/tokens/_variables.scss";
+
+// Mobile-first approach
+.formSection {
+  border-radius: $border-radius-lg;
+  padding: $spacing-4;
+  border: 1px solid $fractus-positive-10;
+  
+  &__title {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-bold;
+    color: $fractus-positive;
+    margin-bottom: $spacing-3;
+    text-align: center;
+  }
+  
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-3;
+
+    // Tablet and up
+    @media (min-width: $breakpoint-md) {
+      gap: $spacing-4;
+    }
+  }
+}

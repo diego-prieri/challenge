@@ -1,0 +1,148 @@
+@import "../../../styles/tokens/_variables.scss";
+
+.selectWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2;
+}
+
+.selectContainer {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.select {
+  width: $width-full;
+  padding: $input-padding-top $size-select-padding $input-padding-bottom $input-padding-horizontal;
+  border: $border-width-hair solid $fractus-positive-10;
+  border-radius: $border-radius-lg;
+  font-size: $font-size-base;
+  font-family: $font-family-primary;
+  background-color: $fractus-negative;
+  color: $fractus-positive;
+  cursor: pointer;
+  appearance: none;
+  transition: all $transition-duration-fast $transition-easing-ease-out;
+  min-height: $height-input;
+  
+  &:focus {
+    outline: none;
+    border-color: $fractus-positive;
+    box-shadow: none;
+  }
+  
+  &:disabled {
+    background-color: $fractus-positive;
+    color: $fractus-positive-30;
+    cursor: not-allowed;
+    border-color: $fractus-positive-10;
+  }
+  
+  option {
+    padding: $spacing-2;
+    background-color: $fractus-negative;
+    color: $fractus-positive;
+  }
+  
+  option:disabled {
+    color: $fractus-positive-30;
+  }
+  
+  // Error state
+  &--error {
+    border-color: $fractus-error;
+    border-bottom-left-radius: $border-radius-none;
+    border-bottom-right-radius: $border-radius-none;
+    
+    &:focus {
+      outline: none;
+      border-color: $fractus-error;
+      box-shadow: none;
+    }
+  }
+  
+  // When select has value (not empty), move label up
+  &:not([value=""]) ~ .selectLabel,
+  &:focus ~ .selectLabel {
+    top: $input-label-top;
+    font-size: $font-size-xs;
+    color: $fractus-positive-30;
+    transform: translateY($spacing-0);
+  }
+  
+  // Label color when focused
+  &:focus ~ .selectLabel {
+    color: $fractus-positive;
+  }
+  
+  // Label color when error
+  &--error:focus ~ .selectLabel {
+    color: $fractus-error;
+  }
+  
+  &--error:not([value=""]) ~ .selectLabel {
+    color: $fractus-error;
+  }
+}
+
+.selectLabel {
+  position: absolute;
+  left: $input-padding-horizontal;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: $font-size-base;
+  font-weight: $font-weight-normal;
+  color: $fractus-positive-30;
+  display: flex;
+  align-items: center;
+  gap: $spacing-1;
+  pointer-events: none;
+  transition: all $transition-duration-fast ease-out;
+  background-color: transparent;
+  
+  &__required {
+    color: $fractus-error;
+    font-weight: $font-weight-bold;
+  }
+}
+
+.selectIcon {
+  position: absolute;
+  right: $input-padding-horizontal;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  color: $fractus-positive-30;
+  
+  svg {
+    width: $size-icon-base;
+    height: $size-icon-base;
+  }
+}
+
+.selectError {
+  font-size: $font-size-xs;
+  color: $fractus-negative;
+  font-weight: $font-weight-medium;
+  display: flex;
+  align-items: center;
+  gap: $spacing-1;
+  background-color: $fractus-error;
+  padding: $input-padding-bottom $input-padding-horizontal;
+  border-radius: $border-radius-none $border-radius-none $border-radius-lg $border-radius-lg;
+  margin-top: $input-label-margin;
+  position: relative;
+}
+
+// Focus management for accessibility
+.select:focus ~ .selectLabel {
+  color: $fractus-positive;
+}
+
+.select--error:focus ~ .selectLabel {
+  color: $fractus-error;
+}

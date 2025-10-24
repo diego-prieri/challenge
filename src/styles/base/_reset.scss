@@ -1,0 +1,199 @@
+// Base styles and CSS reset
+@import '../tokens/variables';
+
+// CSS Reset
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: $font-size-base;
+  line-height: $line-height-normal;
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: $font-family-primary;
+  font-size: $font-size-base;
+  font-weight: $font-weight-normal;
+  line-height: $line-height-normal;
+  color: $fractus-positive;
+  background-color: $fractus-negative;;
+  min-height: 100vh;
+}
+
+// Typography
+h1, h2, h3, h4, h5, h6 {
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-tight;
+  color: $fractus-positive;
+}
+
+h1 {
+  font-size: $font-size-3xl;
+  
+  @media (min-width: $breakpoint-sm) {
+    font-size: $font-size-4xl;
+  }
+}
+
+h2 {
+  font-size: $font-size-2xl;
+  
+  @media (min-width: $breakpoint-sm) {
+    font-size: $font-size-3xl;
+  }
+}
+
+h3 {
+  font-size: $font-size-xl;
+  
+  @media (min-width: $breakpoint-sm) {
+    font-size: $font-size-2xl;
+  }
+}
+
+h4 {
+  font-size: $font-size-lg;
+  
+  @media (min-width: $breakpoint-sm) {
+    font-size: $font-size-xl;
+  }
+}
+
+h5 {
+  font-size: $font-size-base;
+  
+  @media (min-width: $breakpoint-sm) {
+    font-size: $font-size-lg;
+  }
+}
+
+h6 {
+  font-size: $font-size-sm;
+  
+  @media (min-width: $breakpoint-sm) {
+    font-size: $font-size-base;
+  }
+}
+
+p {
+  margin-bottom: $spacing-4;
+  color: $fractus-positive;
+}
+
+a {
+  color: $fractus-primary;
+  text-decoration: none;
+  transition: color $transition-duration-fast $transition-easing-ease-out;
+  
+  &:hover {
+    color: $fractus-primary;
+    text-decoration: underline;
+  }
+  
+  &:focus {
+    @include focus-ring;
+  }
+}
+
+// Form elements
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+button {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+// Lists
+ul,
+ol {
+  list-style: none;
+}
+
+// Images
+img,
+svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+// Tables
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+// Accessibility
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+// Focus management
+:focus {
+  outline: 2px solid $fractus-primary;
+  outline-offset: $outline-offset-base;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid $fractus-primary;
+  outline-offset: $outline-offset-base;
+}
+
+// Utility classes
+.sr-only {
+  @include visually-hidden;
+}
+
+.container {
+  @include container;
+}
+
+.grid {
+  @include grid;
+}
+
+// Skip link for accessibility
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: $spacing-2;
+  background: $fractus-primary;
+  color: $fractus-negative;;
+  padding: $spacing-2 $spacing-4;
+  text-decoration: none;
+  border-radius: $border-radius-base;
+  z-index: $z-index-skip-link;
+  
+  &:focus {
+    top: 6px;
+  }
+}

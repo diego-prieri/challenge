@@ -1,0 +1,44 @@
+@import "../../../styles/tokens/_variables.scss";
+
+.deliveryForm {
+  &__optionHidden {
+    display: none;
+  }
+
+  &__moreOptions {
+    @include button-reset;
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: $spacing-2;
+    font-size: $font-size-sm;
+    color: $fractus-primary;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color $transition-duration-fast $transition-easing-ease-out;
+    
+    &:hover {
+      color: $fractus-primary;
+      text-decoration: underline;
+    }
+    
+    &:focus {
+      @include focus-ring;
+      border-radius: $border-radius-base;
+    }
+  }
+
+  &__iconRotated {
+    transform: rotate(180deg);
+  }
+
+  &__icon {
+    width: $size-icon-base;
+    height: $size-icon-base;
+    stroke: currentColor;
+    stroke-width: $border-width-medium;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}

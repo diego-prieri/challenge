@@ -1,0 +1,116 @@
+@import "../../../styles/tokens/_variables.scss";
+
+.radioContainer {
+  position: relative;
+}
+
+.radioInput {
+  position: absolute;
+  opacity: $opacity-hidden;
+  cursor: pointer;
+  
+  &:focus + .radioLabel .radioCustom {
+    @include focus-ring;
+  }
+  
+  &:disabled + .radioLabel {
+    cursor: not-allowed;
+    opacity: $opacity-disabled;
+  }
+  
+  &:disabled + .radioLabel .radioCustom {
+    background-color: $fractus-positive-10;
+    border-color: $fractus-positive-10;
+  }
+}
+
+.radioLabel {
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-4;
+  cursor: pointer;
+  padding: $spacing-3;
+  border: $border-width-thin solid $fractus-positive-10;
+  border-radius: $border-radius-lg;
+  background-color: $fractus-negative;;
+  transition: all $transition-duration-fast $transition-easing-ease-out;
+  
+  &:hover:not(:has(.radioInput:disabled)) {
+    border-color: $fractus-primary;
+  }
+  
+  .radioInput:checked + & {
+    border-color: $fractus-primary;
+  }
+  
+  .radioInput:focus + & {
+    border-color: $fractus-primary;
+  }
+  
+  .radioInput:checked:focus + & {
+    border-color: $fractus-primary;
+  }
+}
+
+.radioCustom {
+  position: relative;
+  width: $size-radio;
+  height: $size-radio;
+  border: $border-width-thin solid $fractus-positive-30;
+  border-radius: $border-radius-full;
+  background-color: $fractus-negative;;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all $transition-duration-fast $transition-easing-ease-out;
+  flex-shrink: 0;
+  margin-top: $spacing-1;
+  
+  .radioInput:checked + .radioLabel & {
+    border-color: $fractus-primary;
+  }
+  
+  .radioInput:focus + .radioLabel & {
+    border-color: $fractus-primary;
+  }
+  
+  .radioInput:checked:focus + .radioLabel & {
+    border-color: $fractus-primary;
+  }
+}
+
+.radioDot {
+  width: $size-radio-dot;
+  height: $size-radio-dot;
+  border-radius: $border-radius-full;
+  background-color: $fractus-primary;
+}
+
+.radioContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-1;
+}
+
+.radioText {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-bold;
+  color: $fractus-positive;
+  line-height: $line-height-normal;
+  color: $fractus-positive;
+}
+
+.radioDescription {
+  font-size: $font-size-xs;
+  line-height: $line-height-normal;
+  opacity: $opacity-loading;
+}
+
+.radioPrice {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-bold;
+  color: $fractus-primary;
+  margin-left: auto;
+  flex-shrink: 0;
+}

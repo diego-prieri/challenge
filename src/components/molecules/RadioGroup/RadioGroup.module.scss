@@ -1,0 +1,28 @@
+@import "../../../styles/tokens/_variables.scss";
+
+.radioGroup {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2;
+}
+
+.radioGroup__fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.radioGroup__legend {
+  @include visually-hidden;
+}
+
+.radioGroup__required {
+  color: $fractus-error;
+  font-weight: $font-weight-bold;
+}
+
+.radioGroup__options {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2;
+}

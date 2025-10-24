@@ -1,0 +1,70 @@
+@import "../../../styles/tokens/_variables.scss";
+
+.button {
+  @include button-reset;
+  
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-2;
+  border-radius: $border-radius-lg;
+  font-family: $font-family-primary;
+  font-weight: $font-weight-normal;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all $transition-duration-fast $transition-easing-ease-out;
+  position: relative;
+  
+  &:focus {
+    @include focus-ring;
+  }
+  
+  &:disabled {
+    cursor: not-allowed;
+    opacity: $opacity-disabled;
+  }
+  
+  // Variants
+  &--primary {
+    background-color: $fractus-primary;
+    color: $fractus-negative;
+    border: $border-width-thin solid $fractus-primary;
+  }
+  
+  &--outline {
+    background-color: transparent;
+    color: $fractus-primary;
+    border: $border-width-thin solid $fractus-positive-10;
+  }
+  
+  // Sizes
+  &--sm {
+    padding: $spacing-2 $spacing-3;
+    font-size: $font-size-sm;
+    min-height: $height-button-sm;
+  }
+  
+  &--md {
+    padding: $spacing-3 $spacing-4;
+    font-size: $font-size-base;
+    min-height: $height-button-md;
+  }
+  
+  &--lg {
+    padding: $spacing-4 $spacing-6;
+    font-size: $font-size-base;
+    min-height: $height-button-lg;
+  }
+  
+  // Full width
+  &--full-width {
+    width: $width-full;
+  }
+  
+  &__content {
+    display: flex;
+    align-items: center;
+    gap: $spacing-2;
+    transition: opacity $transition-duration-fast $transition-easing-ease-out;
+  }
+}

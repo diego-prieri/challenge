@@ -1,0 +1,38 @@
+@import "../../../styles/tokens/_variables.scss";
+
+.checkoutTemplate {
+  min-height: $height-viewport;
+  background-color: $fractus-negative;;
+  
+  &__skipLink {
+    position: absolute;
+    top: -$spacing-10;
+    left: $border-radius-md;
+    background: $fractus-primary;
+    color: $fractus-negative;;
+    padding: $spacing-2 $spacing-4;
+    text-decoration: none;
+    border-radius: $border-radius-base;
+    z-index: $z-index-skip-link;
+    
+    &:focus {
+      top: $border-radius-md;
+    }
+  }
+  
+  &__main {
+    @media (min-width: $breakpoint-lg) {
+      padding-top: $spacing-4;
+    }
+  }
+  
+  &__container {
+    @include container;
+    
+    @media (min-width: $breakpoint-lg) {
+      @include grid;
+    }
+  }
+}
+
+

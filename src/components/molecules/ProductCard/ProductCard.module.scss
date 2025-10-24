@@ -1,0 +1,44 @@
+@import "../../../styles/tokens/_variables.scss";
+
+.productCard {
+  display: flex;
+  align-items: center;
+  gap: $spacing-4;
+  padding: $spacing-3 0;
+  
+  &:last-child {
+    border-bottom: none;
+  }
+  
+  &__image {
+    flex-shrink: 0;
+    
+    &__img {
+      width: auto;
+      height: $size-product-image;
+      object-fit: cover;
+    }
+  }
+  
+  &__name {
+    flex: 1;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-bold;
+    color: $fractus-positive;
+    line-height: $line-height-normal;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  
+  &__price {
+    flex-shrink: 0;
+    
+    &__value {
+      font-size: $font-size-sm;
+      font-weight: $font-weight-bold;
+      color: $fractus-positive;
+    }
+  }
+}

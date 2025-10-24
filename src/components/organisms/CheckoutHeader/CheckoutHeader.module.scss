@@ -1,0 +1,115 @@
+@import "../../../styles/tokens/variables";
+
+// Mobile-first approach: Define mobile styles first, then enhance for larger screens
+.checkoutHeader {
+  box-shadow: $shadow-base;
+  border-radius: $border-radius-base;
+
+  &__container {
+    max-width: $container-max-width;
+    margin: $spacing-0 auto;
+    padding: $spacing-4;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    // Tablet and up
+    @media (min-width: $breakpoint-md) {
+      padding: $spacing-6 $spacing-4;
+    }
+
+    // Desktop and up
+    @media (min-width: $breakpoint-lg) {
+      padding: $spacing-6 $spacing-6;
+    }
+  }
+
+  &__logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    
+    &:hover {
+      opacity: 0.85;
+      transition: opacity $transition-duration-fast ease;
+    }
+
+    img {
+      width: auto;
+      height: $size-icon-lg;
+      object-fit: contain;
+
+      // Tablet and up
+      @media (min-width: $breakpoint-md) {
+        height: $size-icon-xl;
+      }
+    }
+  }
+
+  &__securityBadge {
+    display: flex;
+    align-items: center;
+    gap: $spacing-2;
+    padding: $spacing-1 $spacing-2;
+    border-radius: $border-radius-lg;
+    box-shadow: $shadow-base;
+
+    &__icon {
+      flex-shrink: 0;
+      width: $size-icon-2xl;
+      height: $size-icon-2xl;
+
+      // Tablet and up
+      @media (min-width: $breakpoint-md) {
+        width: $size-icon-3xl;
+        height: $size-icon-3xl;
+      }
+
+      // Desktop and up
+      @media (min-width: $breakpoint-lg) {
+        width: $font-size-2xl;
+        height: $font-size-2xl;
+      }
+    }
+
+    &__text {
+      display: flex;
+      flex-direction: column;
+      gap: $border-width-hair;
+
+      // Tablet and up
+      @media (min-width: $breakpoint-md) {
+        gap: $border-width-medium;
+      }
+
+      &__primary {
+        font-size: 0.625rem;
+        font-weight: $font-weight-bold;
+        color: $fractus-positive;
+        line-height: $line-height-tight;
+
+        // Tablet and up
+        @media (min-width: $breakpoint-md) {
+          font-size: 0.6875rem;
+        }
+
+        // Desktop and up
+        @media (min-width: $breakpoint-lg) {
+          font-size: $font-size-xs;
+        }
+      }
+
+      &__secondary {
+        font-size: 0.5625rem;
+        font-weight: $font-weight-normal;
+        color: $fractus-positive;
+        line-height: $line-height-tight;
+
+        // Tablet and up
+        @media (min-width: $breakpoint-md) {
+          font-size: 0.625rem;
+        }
+      }
+    }
+  }
+}

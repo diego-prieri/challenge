@@ -1,0 +1,193 @@
+@import '../tokens/variables';
+
+// Global styles for the checkout page
+.checkout-page {
+  min-height: 100vh;
+  background-color: $fractus-positive-10;
+  
+  &__breadcrumb {
+    background-color: $fractus-negative;;
+    padding: $spacing-3 0;
+    border-bottom: 1px solid $fractus-positive-10;
+    
+    &-text {
+      font-size: $font-size-sm;
+      color: $fractus-positive;
+    }
+  }
+  
+  &__main {
+    
+    .container {
+      @include grid;
+    }
+  }
+  
+  &__form-section {
+    padding: $spacing-6;
+    margin-bottom: $spacing-6;
+    border: 1px solid $fractus-positive-10;
+    
+    &-title {
+      font-size: $font-size-lg;
+      font-weight: $font-weight-semibold;
+      color: $fractus-positive;
+      margin-bottom: $spacing-4;
+    }
+  }
+  
+  &__continue-button {
+    width: 100%;
+    background-color: $fractus-primary;
+    color: $fractus-negative;;
+    border: none;
+    border-radius: $border-radius-lg;
+    padding: $spacing-4 $spacing-6;
+    font-size: $font-size-base;
+    font-weight: $font-weight-semibold;
+    cursor: pointer;
+    transition: background-color $transition-duration-fast $transition-easing-ease-out;
+    
+    &:hover {
+      background-color: $fractus-primary;
+    }
+    
+    &:focus {
+      @include focus-ring;
+    }
+    
+    &:disabled {
+      background-color: $fractus-positive-10;
+      color: $fractus-positive-30;
+      cursor: not-allowed;
+    }
+  }
+  
+  &__order-summary {
+    background-color: $fractus-negative;;
+    border-radius: $border-radius-lg;
+    padding: $spacing-6;
+    border: 1px solid $fractus-positive-10;
+    height: fit-content;
+    position: sticky;
+    top: $spacing-6;
+    
+    &-title {
+      font-size: $font-size-lg;
+      font-weight: $font-weight-semibold;
+      color: $fractus-positive;
+      margin-bottom: $spacing-4;
+    }
+    
+    &-products {
+      margin-bottom: $spacing-6;
+    }
+    
+    &-product {
+      display: flex;
+      align-items: center;
+      gap: $spacing-3;
+      padding: $spacing-3 0;
+      border-bottom: 1px solid $fractus-positive-10;
+      
+      &:last-child {
+        border-bottom: none;
+      }
+      
+      &-image {
+        width: $size-spinner;
+        height: $size-spinner;
+        border-radius: $border-radius-base;
+        object-fit: cover;
+        background-color: $fractus-positive-10;
+      }
+      
+      &-info {
+        flex: 1;
+      }
+      
+      &-name {
+        font-size: $font-size-sm;
+        font-weight: $font-weight-medium;
+        color: $fractus-positive;
+        margin-bottom: $spacing-1;
+      }
+      
+      &-price {
+        font-size: $font-size-sm;
+        font-weight: $font-weight-semibold;
+        color: $fractus-positive;
+      }
+    }
+    
+    &-totals {
+      border-top: 1px solid $fractus-positive-10;
+      padding-top: $spacing-4;
+      
+      &-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: $spacing-2;
+        
+        &:last-child {
+          margin-bottom: 0;
+        }
+        
+        &-label {
+          font-size: $font-size-sm;
+          color: $fractus-positive;
+        }
+        
+        &-value {
+          font-size: $font-size-sm;
+          font-weight: $font-weight-medium;
+          color: $fractus-positive;
+          
+          &--total {
+            font-size: $font-size-lg;
+            font-weight: $font-weight-bold;
+            color: $fractus-positive;
+          }
+        }
+      }
+    }
+    
+    &-coupon {
+      margin-top: $spacing-4;
+      
+      &-link {
+        display: flex;
+        align-items: center;
+        gap: $spacing-2;
+        font-size: $font-size-sm;
+        color: $fractus-primary;
+        text-decoration: none;
+        
+        &:hover {
+          text-decoration: underline;
+        }
+        
+        &-icon {
+          font-size: $font-size-xs;
+        }
+      }
+    }
+  }
+}
+
+// Responsive adjustments
+@media (max-width: ($breakpoint-lg - 1px)) {
+  .checkout-page {
+    &__main {
+      .container {
+        display: block;
+      }
+    }
+    
+    &__order-summary {
+      position: static;
+      margin-top: $spacing-6;
+    }
+  }
+}

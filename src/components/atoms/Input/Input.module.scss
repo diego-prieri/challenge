@@ -1,0 +1,149 @@
+@import "../../../styles/tokens/_variables.scss";
+
+.inputWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2;
+}
+
+.inputContainer {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input {
+  width: $width-full;
+  padding: $input-padding-top $input-padding-horizontal $input-padding-bottom;
+  border: $border-width-hair solid $fractus-positive-10;
+  border-radius: $border-radius-lg;
+  font-size: $font-size-base;
+  font-family: $font-family-primary;
+  background-color: $fractus-negative;
+  color: $fractus-positive;
+  transition: all $transition-duration-fast $transition-easing-ease-out;
+  min-height: $height-input;
+  
+  // Animación de focus
+  &:focus {
+    outline: none;
+    border-color: $fractus-primary;
+    box-shadow: 0 0 0 3px rgba(2, 156, 220, 0.1);
+    transform: translateY(-1px);
+  }
+  
+  &::placeholder {
+    color: transparent;
+    opacity: $opacity-hidden;
+  }
+  
+  &--error {
+    border-color: $fractus-error;
+    border-bottom-left-radius: $border-radius-none;
+    border-bottom-right-radius: $border-radius-none;
+    animation: shake 0.5s ease-in-out;
+  }
+  
+  &:focus {
+    outline: none;
+    border-color: $fractus-positive;
+  }
+  
+  &:disabled {
+    background-color: $fractus-positive;
+    color: $fractus-positive-30;
+    cursor: not-allowed;
+    border-color: $fractus-positive-10;
+  }
+  
+  &:not(:placeholder-shown) ~ .inputLabel,
+  &:focus ~ .inputLabel {
+    top: $input-label-top;
+    font-size: $font-size-xs;
+    color: $fractus-positive-30;
+    transform: translateY(0);
+  }
+}
+
+.inputLabel {
+  position: absolute;
+  left: $input-padding-horizontal;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: $font-size-base;
+  color: $fractus-positive-30;
+  display: flex;
+  align-items: center;
+  gap: $spacing-1;
+  pointer-events: none;
+  transition: all $transition-duration-fast ease-out;
+  
+  &__required {
+    color: $fractus-error;
+    font-weight: $font-weight-bold;
+  }
+}
+
+.inputIcon {
+  position: absolute;
+  right: $input-padding-horizontal;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  
+  svg {
+    width: $size-icon-lg;
+    height: $size-icon-lg;
+  }
+}
+
+.inputError {
+  font-size: $font-size-xs;
+  color: $fractus-negative;
+  background-color: $fractus-error;
+  padding: $input-padding-bottom $input-padding-horizontal;
+  border-radius: 0 0 $border-radius-lg $border-radius-lg;
+  margin-top: $input-label-margin;
+  text-align: center;
+}
+
+.inputHelper {
+  font-size: $font-size-xs;
+  color: $fractus-positive;
+  display: flex;
+  align-items: center;
+  gap: $spacing-1;
+}
+
+// Focus management for accessibility
+.input:focus + .inputIcon {
+  color: $fractus-positive;
+}
+
+.input--error:focus + .inputIcon {
+  color: $fractus-error;
+}
+
+.input--success:focus + .inputIcon {
+  color: $fractus-success;
+}
+
+// Animaciones
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.input--success {
+  animation: pulse 0.3s ease-in-out;
+}

@@ -1,0 +1,207 @@
+{
+  "products": [
+    {
+      "id": "1",
+      "name": "Produto #1",
+      "price": 10000.00,
+      "image": "/images/Produto-1.png",
+      "description": "Descrição do produto #1",
+      "category": "eletrônicos",
+      "stock": 10,
+      "sku": "PROD001"
+    },
+    {
+      "id": "2", 
+      "name": "Produto #2",
+      "price": 15000.00,
+      "image": "/images/Produto-2.png",
+      "description": "Descrição do produto #2",
+      "category": "roupas",
+      "stock": 5,
+      "sku": "PROD002"
+    }
+  ],
+  "deliveryOptions": [
+    {
+      "id": "pickup-mundalua-castelo",
+      "name": "Pedido a ser retirado em MUNDALUA Castelo",
+      "address": "Avenida Miguel Perrela, 455 - Castelo",
+      "price": 0,
+      "isFree": true,
+      "estimatedDays": 0,
+      "description": "Retirada gratuita na loja física"
+    },
+    {
+      "id": "delivery-standard",
+      "name": "Entrega Padrão",
+      "address": "Entrega em até 5 dias úteis",
+      "price": 15.00,
+      "isFree": false,
+      "estimatedDays": 5,
+      "description": "Entrega econômica"
+    },
+    {
+      "id": "delivery-express",
+      "name": "Entrega Expressa",
+      "address": "Entrega em até 2 dias úteis",
+      "price": 25.00,
+      "isFree": false,
+      "estimatedDays": 2,
+      "description": "Entrega rápida"
+    },
+    {
+      "id": "delivery-same-day",
+      "name": "Entrega no Mesmo Dia",
+      "address": "Entrega no mesmo dia (apenas São Paulo)",
+      "price": 35.00,
+      "isFree": false,
+      "estimatedDays": 0,
+      "description": "Entrega no mesmo dia"
+    }
+  ],
+  "countries": [
+    {
+      "code": "BR",
+      "name": "Brasil",
+      "currency": "BRL",
+      "phoneCode": "+55"
+    },
+    {
+      "code": "US",
+      "name": "Estados Unidos",
+      "currency": "USD",
+      "phoneCode": "+1"
+    },
+    {
+      "code": "AR",
+      "name": "Argentina",
+      "currency": "ARS",
+      "phoneCode": "+54"
+    },
+    {
+      "code": "CL",
+      "name": "Chile",
+      "currency": "CLP",
+      "phoneCode": "+56"
+    },
+    {
+      "code": "CO",
+      "name": "Colômbia",
+      "currency": "COP",
+      "phoneCode": "+57"
+    },
+    {
+      "code": "MX",
+      "name": "México",
+      "currency": "MXN",
+      "phoneCode": "+52"
+    }
+  ],
+  "orders": [
+    {
+      "id": "ORD001",
+      "items": [
+        {
+          "productId": "1",
+          "quantity": 1
+        },
+        {
+          "productId": "2", 
+          "quantity": 1
+        }
+      ],
+      "subtotal": 25000.00,
+      "shipping": 5000.00,
+      "total": 30000.00,
+      "status": "pending",
+      "createdAt": "2024-01-15T10:30:00Z",
+      "updatedAt": "2024-01-15T10:30:00Z"
+    }
+  ],
+  "coupons": [
+    {
+      "id": "WELCOME10",
+      "code": "WELCOME10",
+      "description": "10% de desconto para novos clientes",
+      "discountType": "percentage",
+      "discountValue": 10,
+      "minOrderValue": 100.00,
+      "maxDiscountValue": 50.00,
+      "isActive": true,
+      "expiresAt": "2025-12-31T23:59:59Z"
+    },
+    {
+      "id": "FREESHIP",
+      "code": "FREESHIP",
+      "description": "Frete grátis em compras acima de R$ 100",
+      "discountType": "shipping",
+      "discountValue": 100,
+      "minOrderValue": 100.00,
+      "isActive": true,
+      "expiresAt": "2025-12-31T23:59:59Z"
+    },
+    {
+      "id": "SAVE20",
+      "code": "SAVE20",
+      "description": "R$ 20 de desconto",
+      "discountType": "fixed",
+      "discountValue": 20.00,
+      "minOrderValue": 200.00,
+      "isActive": true,
+      "expiresAt": "2025-12-31T23:59:59Z"
+    }
+  ],
+  "addresses": [
+    {
+      "cep": "73368500",
+      "street": "Quadra 10E Conjunto A",
+      "neighborhood": "Arapoanga",
+      "city": "Planaltina",
+      "state": "Distrito Federal",
+      "country": "Brasil"
+    },
+    {
+      "cep": "01310-100",
+      "street": "Avenida Paulista",
+      "neighborhood": "Bela Vista",
+      "city": "São Paulo",
+      "state": "São Paulo",
+      "country": "Brasil"
+    },
+    {
+      "cep": "20040-020",
+      "street": "Rua Primeiro de Março",
+      "neighborhood": "Centro",
+      "city": "Rio de Janeiro",
+      "state": "Rio de Janeiro",
+      "country": "Brasil"
+    }
+  ],
+  "users": [
+    {
+      "id": "1",
+      "email": "user@example.com",
+      "firstName": "João",
+      "lastName": "Silva",
+      "phone": "+5511999999999",
+      "cpf": "123.456.789-00",
+      "addresses": [
+        {
+          "id": "1",
+          "cep": "01310-100",
+          "street": "Avenida Paulista, 1000",
+          "neighborhood": "Bela Vista",
+          "city": "São Paulo",
+          "state": "São Paulo",
+          "number": "1000",
+          "complement": "Apto 101",
+          "isDefault": true
+        }
+      ],
+      "preferences": {
+        "receiveOffers": true,
+        "newsletter": true
+      }
+    }
+  ]
+}

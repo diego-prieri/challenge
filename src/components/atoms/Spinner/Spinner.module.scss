@@ -1,0 +1,48 @@
+@import "../../../styles/tokens/_variables.scss";
+
+.spinner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  
+  &--sm {
+    width: 16px;
+    height: 16px;
+  }
+  
+  &--md {
+    width: 24px;
+    height: 24px;
+  }
+  
+  &--lg {
+    width: 32px;
+    height: 32px;
+  }
+  
+  &--primary {
+    color: $fractus-primary;
+  }
+  
+  &--secondary {
+    color: $fractus-positive;
+  }
+  
+  &--white {
+    color: $fractus-negative;
+  }
+  
+  &__circle {
+    width: 100%;
+    height: 100%;
+    border: 2px solid currentColor;
+    border-top: 2px solid transparent;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

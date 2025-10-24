@@ -1,0 +1,66 @@
+@import "../../../styles/tokens/_variables.scss";
+
+// Mobile-first approach
+.breadcrumb {
+
+  &__container {
+    @include container;
+  }
+
+  &__list {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    flex-wrap: wrap;
+    gap: $spacing-2;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: $spacing-2;
+  }
+
+  &__link {
+    font-size: $font-size-sm;
+    text-decoration: none;
+    transition: color $transition-duration-fast $transition-easing-ease-out;
+
+    // Previous (completed) steps - clickable
+    &--previous {
+      color: $fractus-positive;
+      cursor: pointer;
+
+      &:hover {
+        color: $fractus-primary;
+        text-decoration: underline;
+      }
+
+      &:focus {
+        outline: $border-width-medium solid $fractus-primary;
+        outline-offset: $outline-offset;
+        border-radius: $border-radius-sm;
+      }
+    }
+
+    // Current active step
+    &--active {
+      opacity: .54;
+      cursor: default;
+    }
+  }
+
+  &__separator {
+    color: $fractus-positive;
+    font-size: $font-size-xs;
+    user-select: none;
+
+    // Tablet and up
+    @media (min-width: $breakpoint-md) {
+      font-size: $font-size-sm;
+    }
+  }
+}
+

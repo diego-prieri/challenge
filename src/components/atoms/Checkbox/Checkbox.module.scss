@@ -1,0 +1,100 @@
+@import "../../../styles/tokens/_variables.scss";
+
+.checkboxWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2;
+}
+
+.checkboxContainer {
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-3;
+}
+
+.checkboxInput {
+  position: absolute;
+  opacity: $opacity-hidden;
+  cursor: pointer;
+  
+  &:focus + .checkboxLabel .checkboxCustom {
+    @include focus-ring;
+  }
+  
+  &:disabled + .checkboxLabel {
+    cursor: not-allowed;
+    opacity: $opacity-disabled;
+  }
+  
+  &:disabled + .checkboxLabel .checkboxCustom {
+    background-color: $fractus-positive-10;
+    border-color: $fractus-positive-10;
+  }
+}
+
+.checkboxLabel {
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-3;
+  cursor: pointer;
+  font-size: $font-size-sm;
+  color: $fractus-positive;
+  line-height: $line-height-normal;
+  
+  &:hover:not(:has(.checkboxInput:disabled)) .checkboxCustom {
+    border-color: $fractus-primary;
+  }
+}
+
+.checkboxCustom {
+  position: relative;
+  width: $size-checkbox;
+  height: $size-checkbox;
+  border: $border-width-medium solid $fractus-positive-30;
+  border-radius: $border-radius-sm;
+  background-color: $fractus-negative;;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all $transition-duration-fast $transition-easing-ease-out;
+  flex-shrink: 0;
+  margin-top: $border-width-medium;
+  
+  .checkboxInput:checked + .checkboxLabel & {
+    background-color: $fractus-primary;
+    border-color: $fractus-primary;
+    color: $fractus-negative;;
+  }
+  
+  .checkboxInput:focus + .checkboxLabel & {
+    border-color: $fractus-primary;
+  }
+  
+  .checkboxInput:checked:focus + .checkboxLabel & {
+    background-color: $fractus-primary;
+    border-color: $fractus-primary;
+  }
+}
+
+.checkboxIcon {
+  width: $size-icon-sm;
+  height: $size-icon-sm;
+  stroke: currentColor;
+  stroke-width: $border-width-medium;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.checkboxText {
+  flex: 1;
+  font-size: $font-size-sm;
+  color: $fractus-positive;
+  line-height: $line-height-normal;
+}
+
+.checkboxError {
+  font-size: $font-size-xs;
+  color: $fractus-error;
+  font-weight: $font-weight-medium;
+  margin-left: $spacing-7; // Align with checkbox text
+}

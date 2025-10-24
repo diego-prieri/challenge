@@ -1,0 +1,116 @@
+@import "../../../styles/tokens/variables";
+
+.billingForm {
+  &__subtitle {
+    font-size: $font-size-base;
+    font-weight: $font-weight-semibold;
+    color: $fractus-positive;
+    text-align: left;
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $spacing-4;
+    
+    @media (min-width: $breakpoint-sm) {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  
+  &__cepContainer {
+    position: relative;
+  }
+  &__cepLookup {
+    position: absolute;
+    right: $spacing-2;
+    top: 50%;
+    transform: translateY(-50%);
+    @include button-reset;
+    
+    font-size: $font-size-xs;
+    color: $fractus-primary;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color $transition-duration-fast $transition-easing-ease-out;
+    
+    &:hover {
+      color: $fractus-primary;
+      text-decoration: underline;
+    }
+    
+    &:focus {
+      @include focus-ring;
+      border-radius: $border-radius-base;
+    }
+  }
+
+  &__numberContainer {
+    position: relative;
+  }
+
+  &__numberCheckbox {
+    position: absolute;
+    right: $spacing-3;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1;
+  }
+  
+  &__address {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: $spacing-4;
+    padding: $spacing-3;
+    border-radius: $border-radius-md;
+    border: 1px solid $fractus-positive-10;
+    
+    &__info {
+      display: flex;
+      align-items: flex-start;
+      gap: $spacing-2;
+      flex: 1;
+    }
+    
+    &__icon {
+      width: $size-icon-base;
+      height: $size-icon-base;
+      color: $fractus-positive;
+      flex-shrink: 0;
+      margin-top: $border-width-medium;
+    }
+    
+    &__details {
+      flex: 1;
+      
+      p {
+        font-size: $font-size-xs;
+        color: $fractus-positive;
+        line-height: $line-height-normal;
+        margin: 0;
+      }
+    }
+    
+    &__change {
+      @include button-reset;
+      
+      font-size: $font-size-sm;
+      color: $fractus-primary;
+      text-decoration: none;
+      cursor: pointer;
+      transition: color $transition-duration-fast $transition-easing-ease-out;
+      flex-shrink: 0;
+      
+      &:hover {
+        color: $fractus-primary;
+        text-decoration: underline;
+      }
+      
+      &:focus {
+        @include focus-ring;
+        border-radius: $border-radius-base;
+      }
+    }
+  }
+}

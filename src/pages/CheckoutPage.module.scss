@@ -1,0 +1,20 @@
+@import '../styles/tokens/variables';
+
+.checkoutPage {
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-6;
+  }
+  
+  &__submitButton {
+    display: flex;
+    justify-content: flex-end;
+  }
+  
+  &__sidebar {
+    @media (max-width: calc(#{$breakpoint-lg} - 1px)) {
+      order: -1;
+    }
+  }
+}
